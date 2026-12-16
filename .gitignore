@@ -1,0 +1,21 @@
+# Credentials
+.env
+.env.*
+*.key
+*.pem
+!bootstrap/sealing-cert.pem
+
+# Kubernetes credentials
+kubeconfig*
+secret.yaml
+secrets.yaml
+sealed-secrets-key-backup.yaml
+duckdns-values.yaml
+
+# Container archives
+*.tar
+*.tar.gz
+
+# Editor files
+.idea/
+.vscode/
