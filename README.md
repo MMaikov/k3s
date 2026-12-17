@@ -4,6 +4,29 @@ A self-hosted, single-node Kubernetes cluster running on Proxmox VE, designed ar
 
 The project serves as a personal homelab and an experimental platform for learning Kubernetes, networking, infrastructure automation and cloud-native application deployment.
 
+## Server Hardware
+
+The homelab runs on a single physical server hosting Proxmox VE, providing virtualized compute, networking and storage infrastructure.
+
+| Component             | Specification                                            |
+| --------------------- | -------------------------------------------------------- |
+| Processor             | AMD Ryzen 7 5700G                                        |
+| Motherboard           | Gigabyte B550 DS3H                                       |
+| Memory                | 64 GB DDR4 RAM                                           |
+| Network adapter       | Axagon 2.5 GbE PCIe (Realtek RTL8125)                    |
+| Storage controller    | LSI 9211-8i SAS/SATA HBA (6 Gbps, P20 firmware, IT mode) |
+| Storage connectivity  | 2 × SFF-8087 to SATA breakout cables                     |
+| Storage drives        | 2 × 4 TB, 2 × 6 TB and 2 × 8 TB 3.5-inch HDDs            |
+| Storage configuration | ZFS pool with 3 mirrored vdevs                           |
+| Storage capacity      | 36 TB raw / 16.22 TiB usable                             |
+| UPS                   | Eaton 5E Gen2 (900 VA / 480 W, USB, IEC)                 |
+
+The server originally ran TrueNAS SCALE as a bare-metal NAS before migrating to Proxmox VE to support a broader range of self-hosted services and virtualized workloads. TrueNAS SCALE now runs as a dedicated virtual machine, retaining its role as the storage management platform.
+
+The ZFS storage pool consists of three mirrored vdevs of varying capacities. Initially built around a pair of 4 TB drives, the pool was incrementally expanded with 8 TB and 6 TB mirrored pairs, alongside the introduction of a dedicated SAS/SATA HBA.
+
+Power protection is provided by an uninterruptible power supply (UPS) to mitigate power interruptions.
+
 ## Technology Stack
 
 | Component              | Technology             |
@@ -262,6 +285,7 @@ Plaintext credentials, private sealing keys, TLS private keys and Kubernetes adm
 | Application | Description                                                                                       |
 | ----------- | ------------------------------------------------------------------------------------------------- |
 | Nginx       | Initial workload for validating Kubernetes deployment, Gateway API routing and HTTPS connectivity |
+| Caddy       | Test workload for validating Argo CD application discovery and automated reconciliation           |
 
 ## Useful Commands
 
